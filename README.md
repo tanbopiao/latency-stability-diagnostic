@@ -1,0 +1,62 @@
+# Latency & Stability Diagnostic
+
+Free, read-only health-check for AI agent performance under load: timeouts,
+retries, concurrency limits, metrics, health checks and background queues.
+
+Part of the [Huodou diagnostic package family](https://www.huodouai.com/sop-demo/)
+(11 packages covering memory, environment, SOP, cost, retrieval, trust,
+drift, injection, latency, evaluation and integration reliability).
+
+## Why
+
+Agent deployments fail under load, not in demos: a hung model connection
+holds a worker forever, a traffic spike stampedes the provider, and nobody
+sees the p95 regression until users complain. This tool surveys the stability
+surface in one read-only pass.
+
+## What it checks
+
+| Finding ID | Severity | What it means |
+|---|---|---|
+| `ST-NO-TIMEOUT:<file>` | high | Model API calls with no timeout — a hung connection holds the worker |
+| `ST-NO-RETRY-BACKOFF` | medium | No bounded retry/backoff for transient 429/5xx errors |
+| `ST-NO-CONCURRENCY-LIMIT` | medium | No semaphore/pool cap — spikes turn into rate-limit storms |
+| `ST-NO-METRICS` | medium | No latency/error-rate metrics — degradation is invisible |
+| `ST-NO-HEALTH-CHECK` | low | No readiness endpoint for load balancers/orchestrators |
+| `ST-NO-QUEUE` | low | Long agent runs inside the request cycle, no background queue |
+| `ST-STACK-OK` / `ST-NO-STACK` | info | LLM stack detected / not detected |
+
+## Quick start
+
+```bash
+python latency_diagnose.py /path/to/your/agent/project
+```
+
+Report written to `latency_diag_reports/latency_stability_report.md` (and
+`.json`).
+
+## Prove the fix worked
+
+```bash
+python latency_diagnose.py /path/to/project --compare latency_diag_reports/latency_stability_report.json
+```
+
+Diffs by stable finding ID: resolved / new / persisting / severity changes.
+Acceptance criterion: **high-severity findings N → 0**. Pair with
+[Drift Watch](https://www.huodouai.com/whitepaper/drift-watch-package-20261125.html)
+to keep it there.
+
+## Privacy
+
+Read-only, offline, standard library only. The report contains no secret
+values and no file contents — only filenames, counts, pattern names and
+recommendations. Python 3.8+.
+
+## Send the report back
+
+Email it to **195162494@qq.com** (individuals and companies welcome) for a
+written stability-remediation proposal.
+
+## License
+
+MIT — see [LICENSE](LICENSE).
