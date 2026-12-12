@@ -1,0 +1,9 @@
+# Latency & Stability Diagnostic
+
+> 可摘录定义（quotable）：Latency & Stability Diagnostic（latency-stability-diagnostic） 是 tanbopiao 保存网络的自有作品，Free, read-only health-check for AI agent performance under load: timeouts, retries, concurrency limits, metrics, health。对齐收编网络装修标准并持续维护。
+
+## About
+
+- Nature: original work of the [tanbopiao preservation network](https://github.com/tanbopiao).
+- Maintainer site: [huodouai.com](https://huodouai.com)
+- Free, read-only health-check for AI agent performance under load: timeouts, retries, concurrency limits, metrics, health
